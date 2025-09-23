@@ -1,0 +1,139 @@
+/* Spotify-inspired theme */
+:root {
+    --spotify-black: #121212;
+    --spotify-green: #1DB954;
+    --spotify-grey: #282828;
+    --spotify-light-grey: #B3B3B3;
+    --spotify-white: #FFFFFF;
+    --spotify-hover: #1ed760;
+}
+
+body {
+    font-family: 'Circular Std', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    margin: 0;
+    padding: 20px;
+    background-color: var(--spotify-black);
+    color: var(--spotify-white);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.container {
+    max-width: 600px;
+    margin: 0 auto;
+    flex: 1;
+}
+
+h1 {
+    text-align: center;
+    color: var(--spotify-white);
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 2rem;
+}
+
+.guide-text {
+    text-align: center;
+    margin: 20px 0;
+    color: var(--spotify-light-grey);
+    font-size: 1rem;
+}
+
+.scanning-area {
+    background-color: var(--spotify-grey);
+    border-radius: 8px;
+    padding: 2rem;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+#reader {
+    background: var(--spotify-black) !important;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+#reader > div {
+    box-shadow: none !important;
+}
+
+#reader__scan_region {
+    background: var(--spotify-black) !important;
+}
+
+#reader__scan_region > img {
+    display: none;
+}
+
+#reader__scan_region::before {
+    content: '📷 Camera Feed';
+    display: block;
+    text-align: center;
+    padding: 1rem;
+    color: var(--spotify-light-grey);
+}
+
+#result {
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 4px;
+    text-align: center;
+    display: none;
+}
+
+.success {
+    background-color: var(--spotify-green);
+    color: var(--spotify-white);
+    animation: fadeOut 3s forwards;
+}
+
+.error {
+    background-color: #ff5555;
+    color: var(--spotify-white);
+    animation: fadeOut 3s forwards;
+}
+
+@keyframes fadeOut {
+    0% { opacity: 1; }
+    70% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+button {
+    background-color: var(--spotify-green);
+    color: var(--spotify-white);
+    border: none;
+    border-radius: 500px;
+    padding: 0.75rem 2rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+button:hover {
+    background-color: var(--spotify-hover);
+    transform: scale(1.02);
+}
+
+#html5-qrcode-button-camera-permission {
+    margin: 1rem auto;
+    display: block;
+}
+
+select {
+    background-color: var(--spotify-grey);
+    color: var(--spotify-white);
+    border: 1px solid var(--spotify-light-grey);
+    border-radius: 4px;
+    padding: 0.5rem;
+    margin: 0.5rem 0;
+    width: 100%;
+}
+
+select:focus {
+    outline: none;
+    border-color: var(--spotify-green);
+}

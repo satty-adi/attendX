@@ -10,11 +10,56 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
     />
+    <script>
+        function updateQR() {
+            fetch('{% url "FacultyView:get_new_qr" %}')
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('qr-image').src = data.qr_url;
+                    document.getElementById('qr-timer').style.width = '100%';
+                });
+        }
+
+        // Update QR every 15 seconds
+        setInterval(updateQR, 15000);
+
+        // Animate the timer bar
+        function animateTimer() {
+            const timer = document.getElementById('qr-timer');
+            timer.style.transition = 'none';
+            timer.style.width = '100%';
+            setTimeout(() => {
+                timer.style.transition = 'width 15s linear';
+                timer.style.width = '0%';
+            }, 50);
+        }
+
+        // Start timer animation
+        setInterval(animateTimer, 15000);
+        window.onload = () => {
+            animateTimer();
+        };
+    </script>
+    <style>
+        .qr-container {
+            position: relative;
+            width: 300px;
+            margin: 0 auto;
+        }
+        .qr-timer {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 4px;
+            background-color: #4CAF50;
+            width: 100%;
+            transition: width 15s linear;
+        }
+    </style>
   </head>
   <body>
     <header>
-      <h1>Inderprastha Engineering College</h1>
-      <h2>Attendance Portal</h2>
+      <h1>Attendance Portal</h1>
     </header>
     <main>
       <div class="marked-list">
@@ -42,8 +87,9 @@
             {% endfor %}
           </ul>
         </form>
-        <a href="{% url 'add_manually' %}"><button>+ Add Manually</button></a>
-        <a href="/"><button>✔ Submit</button></a>
+        <a href="{% url 'FacultyView:add_manually' %}"><button>+ Add Manually</button></a>
+        <a href="{% url 'FacultyView:faculty_view' %}"><button>✔ Submit</button></a>
+        <a href="{% url 'FacultyView:analytics_dashboard' %}"><button>📊 View Analytics</button></a>
       </div>
       <div class="attendance-container">
         <div class="attendance-card">
@@ -51,7 +97,7 @@
             Connect to College Wi-Fi and Scan the QR Code to Mark Attendance
           </h2>
           {% comment %}
-          <a href="{% url 'add_manually' %}">
+          <a href="{% url 'FacultyView:add_manually' %}">
             {% endcomment %}
             <img
               src="{% static 'FacultyView/qrcode.png' %}"

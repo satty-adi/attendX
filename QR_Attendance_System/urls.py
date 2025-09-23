@@ -16,9 +16,11 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include
+from . import views
 
 urlpatterns = [
+    path("", views.landing_page, name="landing_page"),
     path("admin/", admin.site.urls),
-    path("", include("FacultyView.urls")),
-    path("", include("StudentView.urls")),
+    path("faculty/", include("FacultyView.urls")),
+    path("student/", include("StudentView.urls")),
 ]

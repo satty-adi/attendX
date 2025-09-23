@@ -1,0 +1,242 @@
+/* Spotify-inspired theme */
+:root {
+    --spotify-black: #121212;
+    --spotify-green: #1DB954;
+    --spotify-grey: #282828;
+    --spotify-light-grey: #B3B3B3;
+    --spotify-white: #FFFFFF;
+    --spotify-hover: #1ed760;
+}
+
+body {
+    font-family: 'Circular Std', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--spotify-black);
+    color: var(--spotify-white);
+}
+
+.header {
+    background-color: var(--spotify-black);
+    padding: 2rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.header-title {
+    color: var(--spotify-white);
+    margin: 0;
+    font-size: 2rem;
+    font-weight: 700;
+    text-align: center;
+}
+
+.container {
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+.attendance-section {
+    background-color: var(--spotify-grey);
+    border-radius: 8px;
+    padding: 2rem;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.section-title {
+    color: var(--spotify-white);
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.attendance-form {
+    width: 100%;
+}
+
+.student-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.student {
+    margin-bottom: 0.5rem;
+}
+
+.student-label {
+    display: flex;
+    align-items: center;
+    padding: 1rem;
+    background-color: var(--spotify-black);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.student-label:hover {
+    background-color: rgba(255,255,255,0.1);
+}
+
+.student-checkbox {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--spotify-light-grey);
+    border-radius: 50%;
+    margin-right: 1rem;
+    cursor: pointer;
+    position: relative;
+}
+
+.student-checkbox:checked {
+    border-color: var(--spotify-green);
+    background-color: var(--spotify-green);
+}
+
+.student-checkbox:checked::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--spotify-white);
+}
+
+.submit-button {
+    display: block;
+    width: 100%;
+    margin-top: 2rem;
+    padding: 1rem;
+    background-color: var(--spotify-green);
+    color: var(--spotify-white);
+    border: none;
+    border-radius: 500px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.submit-button:hover {
+    background-color: var(--spotify-hover);
+    transform: scale(1.02);
+}
+
+.footer {
+    background-color: var(--spotify-black);
+    color: var(--spotify-light-grey);
+    text-align: center;
+    padding: 1.5rem;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    font-size: 0.875rem;
+}
+
+/* QR Code styling */
+.qr-container {
+    background-color: var(--spotify-grey);
+    border-radius: 8px;
+    padding: 2rem;
+    text-align: center;
+    max-width: 400px;
+    margin: 2rem auto;
+}
+
+.qr-timer {
+    width: 100%;
+    height: 4px;
+    background-color: var(--spotify-green);
+    margin-top: 1rem;
+    border-radius: 2px;
+}
+
+/* Analytics styling */
+.analytics-card {
+    background-color: var(--spotify-grey);
+    border-radius: 8px;
+    padding: 2rem;
+    margin-bottom: 1rem;
+}
+
+.stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.stat-item {
+    background-color: var(--spotify-black);
+    padding: 1.5rem;
+    border-radius: 4px;
+    text-align: center;
+}
+
+.stat-value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--spotify-green);
+    margin-bottom: 0.5rem;
+}
+
+.stat-label {
+    color: var(--spotify-light-grey);
+    font-size: 0.875rem;
+}
+
+/* Table styling */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+    background-color: var(--spotify-black);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+th, td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--spotify-grey);
+}
+
+th {
+    background-color: var(--spotify-grey);
+    color: var(--spotify-white);
+    font-weight: 600;
+}
+
+tr:hover {
+    background-color: rgba(255,255,255,0.05);
+}
+
+/* Button styles */
+.button {
+    background-color: var(--spotify-green);
+    color: var(--spotify-white);
+    border: none;
+    border-radius: 500px;
+    padding: 0.75rem 2rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: inline-block;
+    text-decoration: none;
+}
+
+.button:hover {
+    background-color: var(--spotify-hover);
+    transform: scale(1.02);
+}

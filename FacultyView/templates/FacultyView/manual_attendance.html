@@ -1,0 +1,51 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Manual Attendance - Faculty Portal</title>
+    <link rel="stylesheet" href="{% static 'FacultyView/Index_Style.css' %}" />
+  </head>
+  <body>
+    <header>
+      <h1>Manual Attendance</h1>
+    </header>
+
+    <main>
+      <div class="attendance-container">
+        <h2>Manual Attendance Entry</h2>
+        <form
+          class="attendance-form"
+          method="POST"
+          action="{% url 'FacultyView:mark_attendance' %}"
+        >
+          {% csrf_token %}
+          <div class="student-list">
+            {% for student in students %}
+            <div class="student">
+              <label class="student-label">
+                <span class="student-name">
+                  {{student.s_roll}} - {{ student.s_fname }} {{student.s_lname}}
+                </span>
+                <input
+                  type="checkbox"
+                  name="student_ids"
+                  value="{{student.s_roll}}"
+                />
+              </label>
+            </div>
+            {% endfor %}
+          </div>
+          <div style="text-align: center; margin-top: 2rem;">
+            <button type="submit">Mark Selected Students Present</button>
+          </div>
+        </form>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>&copy; QR Attendance System 2023 - Team Hokage</p>
+    </footer>
+  </body>
+</html>

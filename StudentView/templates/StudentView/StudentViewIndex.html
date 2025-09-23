@@ -5,12 +5,11 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>College Attendance Portal</title>
-    <link rel="stylesheet" href="{% static 'StudentView/Index_Style.css' %}" />
+    <link rel="stylesheet" href="{% static 'StudentView/style-spotify.css' %}" />
   </head>
   <body>
     <header class="header">
-      <h1 class="header-title">Inderprastha Engineering College</h1>
-      <h2>Attendance Portal</h2>
+      <h1 class="header-title">Attendance Portal</h1>
     </header>
 
     <div class="container">
@@ -19,7 +18,7 @@
         <form
           class="attendance-form"
           method="POST"
-          action="{% url 'add_manually_post' %}"
+          action="{% url 'StudentView:add_manually_post' %}"
         >
           {% csrf_token %}
           <ul class="student-list">
@@ -31,10 +30,11 @@
                 </span>
                 <span class="checkmark"></span>
                 <input
-                  type="checkbox"
+                  type="radio"
                   class="student-checkbox"
                   name="student-name"
                   value="{{student.s_roll}}"
+                  required
                 />
               </label>
             </li>

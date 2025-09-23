@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .header {
+            background-color: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+            border-radius: 5px;
+        }
+        .content {
+            padding: 20px;
+        }
+        .footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 12px;
+            color: #666;
+        }
+        .alert {
+            color: #721c24;
+            background-color: #f8d7da;
+            border: 1px solid #f5c6cb;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h2>Low Attendance Alert</h2>
+        </div>
+        <div class="content">
+            <p>Dear {{ student_name }},</p>
+            
+            <p>This is to inform you that your attendance is currently at <strong>{{ attendance }}%</strong> for <strong>{{ course }}</strong>, which is below the minimum required attendance of {{ minimum_required }}%.</p>
+            
+            <div class="alert">
+                <p><strong>Required Action:</strong> Please ensure regular attendance to maintain the required percentage.</p>
+            </div>
+            
+            <p>If you have any concerns or require any clarification, please contact your faculty advisor or the academic office.</p>
+            
+            <p>Best regards,<br>Academic Administration</p>
+        </div>
+        <div class="footer">
+            <p>This is an automated message. Please do not reply to this email.</p>
+        </div>
+    </div>
+</body>
+</html>

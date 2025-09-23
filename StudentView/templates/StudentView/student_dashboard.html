@@ -1,0 +1,228 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Dashboard - {{ student.s_fname }} {{ student.s_lname }}</title>
+    <link rel="stylesheet" href="{% static 'StudentView/style-spotify.css' %}" />
+    <style>
+      .dashboard-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        padding: 2rem;
+      }
+
+      .stats-card {
+        background-color: var(--spotify-grey);
+        border-radius: 8px;
+        padding: 2rem;
+        text-align: center;
+      }
+
+      .student-info {
+        background-color: var(--spotify-black);
+        border-radius: 8px;
+        padding: 2rem;
+        margin-bottom: 2rem;
+      }
+
+      .info-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+      }
+
+      .info-item {
+        background-color: var(--spotify-grey);
+        padding: 1rem;
+        border-radius: 4px;
+      }
+
+      .info-label {
+        color: var(--spotify-light-grey);
+        font-size: 0.875rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .info-value {
+        color: var(--spotify-white);
+        font-size: 1.25rem;
+        font-weight: 600;
+      }
+
+      .percentage-circle {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        background: conic-gradient(
+          var(--spotify-green) calc(var(--percentage) * 3.6deg),
+          var(--spotify-black) 0deg
+        );
+        margin: 1rem auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .percentage-inner {
+        width: 100px;
+        height: 100px;
+        background: var(--spotify-grey);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--spotify-white);
+      }
+
+      .course-card {
+        background-color: var(--spotify-grey);
+        border-radius: 8px;
+        padding: 1.5rem;
+        transition: transform 0.2s ease;
+      }
+
+      .course-card:hover {
+        transform: translateY(-4px);
+      }
+
+      .course-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1rem;
+      }
+
+      .course-name {
+        font-size: 1.25rem;
+        font-weight: 600;
+      }
+
+      .course-code {
+        color: var(--spotify-light-grey);
+        font-size: 0.875rem;
+      }
+
+      .attendance-stats {
+        display: flex;
+        justify-content: space-around;
+        margin-top: 1rem;
+        text-align: center;
+      }
+
+      .stat-item {
+        flex: 1;
+      }
+
+      .stat-value {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--spotify-white);
+      }
+
+      .stat-label {
+        font-size: 0.75rem;
+        color: var(--spotify-light-grey);
+        margin-top: 0.25rem;
+      }
+
+      .danger {
+        color: #ff5555;
+      }
+
+      .warning {
+        color: #ffb86c;
+      }
+
+      .success {
+        color: var(--spotify-green);
+      }
+    </style>
+  </head>
+  <body>
+    <header class="header">
+      <h1 class="header-title">Student Dashboard</h1>
+    </header>
+
+    <div class="container">
+      <div class="student-info">
+        <h2>{{ student.s_fname }} {{ student.s_lname }}</h2>
+        <div class="info-grid">
+          <div class="info-item">
+            <div class="info-label">Roll Number</div>
+            <div class="info-value">{{ student.s_roll }}</div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Branch</div>
+            <div class="info-value">{{ student.s_branch }}</div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Year</div>
+            <div class="info-value">{{ student.s_year }}</div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Section</div>
+            <div class="info-value">{{ student.s_section }}</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-card">
+        <h3>Overall Attendance</h3>
+        <div class="percentage-circle" style="--percentage: {{ overall_attendance }}">
+          <div class="percentage-inner">{{ overall_attendance }}%</div>
+        </div>
+      </div>
+
+      <h3 style="margin: 2rem 0 1rem">Course-wise Attendance</h3>
+      <div class="dashboard-grid">
+        {% for course in course_attendance %}
+        <div class="course-card">
+          <div class="course-header">
+            <div>
+              <div class="course-name">{{ course.course.name }}</div>
+              <div class="course-code">{{ course.course.code }}</div>
+            </div>
+            <div class="percentage-circle" style="--percentage: {{ course.attendance_percentage }}; width: 60px; height: 60px;">
+              <div class="percentage-inner" style="width: 50px; height: 50px; font-size: 1rem;">
+                {{ course.attendance_percentage }}%
+              </div>
+            </div>
+          </div>
+          <div class="attendance-stats">
+            <div class="stat-item">
+              <div class="stat-value">{{ course.total_classes }}</div>
+              <div class="stat-label">Total Classes</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value">{{ course.attended_classes }}</div>
+              <div class="stat-label">Classes Attended</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value 
+                {% if course.attendance_percentage < 75 %}danger
+                {% elif course.attendance_percentage < 85 %}warning
+                {% else %}success{% endif %}">
+                {{ course.missed_classes }}
+              </div>
+              <div class="stat-label">Classes Missed</div>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <footer class="footer">
+      <p>&copy; QR Attendance System 2023 - Team Hokage</p>
+    </footer>
+
+    <script>
+      // Add any interactive features here
+    </script>
+  </body>
+</html>
